@@ -44,6 +44,7 @@ android/app/build.gradle, add `externalNativeBuild { cmake { arguments
 
 - Write or update a failing test before changing behaviour.
 - Change only files allowed by the current ticket.
+- The Commands section of AGENTS.md may always be updated with commands verified in the current ticket, in addition to the ticket's allowed files. No other AGENTS.md edits without asking.
 - docs/evidence/session-log.md and docs/evidence/screenshots/ may always be updated, in addition to a ticket's allowed files, for evidence only.
 - Record an ADR before adding any new dependency.
 - Keep secrets out of the app, bundled configuration, logs and repository.
