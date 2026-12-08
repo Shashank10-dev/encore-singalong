@@ -3,4 +3,4 @@
 | Date | Stage | Goal | Codex surface | Model | Reasoning effort | Why this model/effort | Outcome | Commit/PR |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2026-12-08 | Repository setup | Initialize the repo and scaffold the Evidence Pack | Codex desktop | GPT-6.2 Sol & GPT-6.2 Astra | Medium | Mechanical setup task; low effort would have sufficed. Noted for future sessions. | Created the project README, Git ignore rules, and Evidence Pack scaffold. | `chore: initialize repo and evidence pack` (initial commit) |
-| 2026-12-08 | Understand | Define problem, users, scope, and verify external services | Codex Desktop app | TBD | TBD | TBD | docs/01-understand.md created | Pending commit hash |
+| 2026-12-08 | Understand | Define problem, users, scope, and verify external services | Codex Desktop app | TBD | TBD | TBD | docs/01-understand.md created | `53c5999` |
