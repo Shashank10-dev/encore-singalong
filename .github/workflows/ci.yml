@@ -4,6 +4,7 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -26,9 +27,9 @@ jobs:
       - run: npm test
 
   android-apk:
-    name: Android debug APK
+    name: Android release APK
     needs: checks
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -46,13 +47,17 @@ jobs:
           cache-dependency-path: package-lock.json
       - run: npm ci
       - run: npx expo prebuild --platform android --clean
-      - name: Assemble the arm64-v8a APK
+      - name: Assemble the arm64-v8a release APK
         working-directory: android
-        run: ./gradlew :app:assembleDebug -PreactNativeArchitectures=arm64-v8a --console=plain
-      - name: Label the APK with its commit SHA
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/encore-debug-$GITHUB_SHA.apk"
+        # The Expo template signs release builds with its bundled debug keystore.
+        run: ./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a --console=plain
+      - name: Verify the embedded JS bundle and name the APK
+        run: |
+          apk=android/app/build/outputs/apk/release/app-release.apk
+          unzip -t "$apk" assets/index.android.bundle
+          cp "$apk" "$RUNNER_TEMP/encore-$GITHUB_SHA.apk"
       - uses: actions/upload-artifact@v6
         with:
-          name: encore-debug-apk
-          path: ${{ runner.temp }}/encore-debug-${{ github.sha }}.apk
+          name: encore-apk
+          path: ${{ runner.temp }}/encore-${{ github.sha }}.apk
           if-no-files-found: error
