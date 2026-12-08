@@ -37,7 +37,7 @@ project path and an Android SDK path without spaces. In the generated
 android/app/build.gradle, add `externalNativeBuild { cmake { arguments
 '-DCMAKE_OBJECT_PATH_MAX=240' } }` inside `defaultConfig` for this Ninja configuration.
 
-- From the generated android directory, `.gradlew.bat :app:assembleDebug -PreactNativeArchitectures=x86_64 --console=plain` builds the emulator APK.
+- From the generated android directory, `.\gradlew.bat :app:assembleDebug -PreactNativeArchitectures=x86_64 --console=plain` builds the emulator APK.
 - `adb -e install -r app/build/outputs/apk/debug/app-debug.apk` installs it from that directory.
 
 ## Rules
