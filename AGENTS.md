@@ -1,7 +1,7 @@
 # Encore Sing-Along
 
 Android-first concert companion for offline concert packs, synced lyrics,
-on-demand recognition and anonymous nearby chat. The repository is at planning stage.
+on-demand recognition and anonymous nearby chat. The Android development scaffold is in place.
 
 ## Planned stack
 
@@ -19,12 +19,32 @@ Use Jest and React Native Testing Library. See docs/02-plan.md and docs/adr/.
 
 ## Commands
 
-Fill in verified install, development build, lint, typecheck and test commands at scaffold.
+Verified with Node 26.13.0, npm 11.20.0, Expo 58.0.26 and React Native 0.88.1.
+Dependency versions are recorded in the npm v3 lockfile.
+
+- `npm ci --offline --no-audit --no-fund` installs from the lockfile with a warm npm cache.
+- `npm run lint` runs ESLint.
+- `npm run typecheck` runs the strict TypeScript check.
+- `npm test` runs the Jest smoke test.
+- `npx expo prebuild --platform android --no-install` generates the Android project. Verified with EXPO_OFFLINE=1 in PowerShell.
+
+The x86_64 debug APK declares minimum SDK 24 and includes Hermes. It
+installed on Android 7.0 (API 24) and rendered the landing heading from Metro.
+
+Native tools used were Gradle 9.4.1, JDK 25.0.4.1, Android Build Tools 37.0.0,
+NDK 27.1.12297006 and CMake 3.22.1. On this Windows host, use a short
+project path and an Android SDK path without spaces. In the generated
+android/app/build.gradle, add `externalNativeBuild { cmake { arguments
+'-DCMAKE_OBJECT_PATH_MAX=240' } }` inside `defaultConfig` for this Ninja configuration.
+
+- From the generated android directory, `.\gradlew.bat :app:assembleDebug -PreactNativeArchitectures=x86_64 --console=plain` builds the emulator APK.
+- `adb -e install -r app/build/outputs/apk/debug/app-debug.apk` installs it from that directory.
 
 ## Rules
 
 - Write or update a failing test before changing behaviour.
 - Change only files allowed by the current ticket.
+- docs/evidence/session-log.md and docs/evidence/screenshots/ may always be updated, in addition to a ticket's allowed files, for evidence only.
 - Record an ADR before adding any new dependency.
 - Keep secrets out of the app, bundled configuration, logs and repository.
 - Always record provenance and credits for content and display them with that content.
