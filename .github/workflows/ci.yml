@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Lint, typecheck, and test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: package.json
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+
+  android-apk:
+    name: Android release APK
+    needs: checks
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: package.json
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+          cache-dependency-path: package-lock.json
+      - run: npm ci
+      - run: npx expo prebuild --platform android --clean
+      - name: Assemble the arm64-v8a release APK
+        working-directory: android
+        # The Expo template signs release builds with its bundled debug keystore.
+        run: ./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a --console=plain
+      - name: Verify the embedded JS bundle and name the APK
+        run: |
+          apk=android/app/build/outputs/apk/release/app-release.apk
+          unzip -t "$apk" assets/index.android.bundle
+          cp "$apk" "$RUNNER_TEMP/encore-$GITHUB_SHA.apk"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: encore-apk
+          path: ${{ runner.temp }}/encore-${{ github.sha }}.apk
+          if-no-files-found: error

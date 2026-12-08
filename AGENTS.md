@@ -22,11 +22,14 @@ Use Jest and React Native Testing Library. See docs/02-plan.md and docs/adr/.
 Verified with Node 26.13.0, npm 11.20.0, Expo 58.0.26 and React Native 0.88.1.
 Dependency versions are recorded in the npm v3 lockfile.
 
+- `npm ci` installs from the lockfile with registry access, as in CI.
 - `npm ci --offline --no-audit --no-fund` installs from the lockfile with a warm npm cache.
 - `npm run lint` runs ESLint.
 - `npm run typecheck` runs the strict TypeScript check.
 - `npm test` runs the Jest smoke test.
 - `npx expo prebuild --platform android --no-install` generates the Android project. Verified with EXPO_OFFLINE=1 in PowerShell.
+
+Reverified `npm run lint`, `npm run typecheck` and `npm test` locally for ticket #3.
 
 The x86_64 debug APK declares minimum SDK 24 and includes Hermes. It
 installed on Android 7.0 (API 24) and rendered the landing heading from Metro.
@@ -44,6 +47,7 @@ android/app/build.gradle, add `externalNativeBuild { cmake { arguments
 
 - Write or update a failing test before changing behaviour.
 - Change only files allowed by the current ticket.
+- The Commands section of AGENTS.md may always be updated with commands verified in the current ticket, in addition to the ticket's allowed files. No other AGENTS.md edits without asking.
 - docs/evidence/session-log.md and docs/evidence/screenshots/ may always be updated, in addition to a ticket's allowed files, for evidence only.
 - Record an ADR before adding any new dependency.
 - Keep secrets out of the app, bundled configuration, logs and repository.
