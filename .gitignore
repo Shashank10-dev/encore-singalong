@@ -16,15 +16,13 @@ coverage/
 
 # Android and Gradle
 .gradle/
-/android/**/build/
-/android/local.properties
+/android/
 .cxx/
 .externalNativeBuild/
 *.apk
 *.aab
 *.jks
 *.keystore
-!/android/app/debug.keystore
 
 # Local environment files
 .env

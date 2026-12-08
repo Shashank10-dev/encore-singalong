@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "Encore Sing-Along",
+    "slug": "encore-singalong",
+    "version": "0.1.0",
+    "platforms": [
+      "android"
+    ],
+    "scheme": "encore-singalong",
+    "jsEngine": "hermes",
+    "android": {
+      "package": "com.encoresingalong.app",
+      "allowBackup": false
+    },
+    "plugins": [
+      "expo-dev-client",
+      "expo-router",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "minSdkVersion": 24
+          }
+        }
+      ]
+    ]
+  }
+}
