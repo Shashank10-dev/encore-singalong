@@ -22,12 +22,14 @@ Use Jest and React Native Testing Library. See docs/02-plan.md and docs/adr/.
 Verified with Node 26.13.0, npm 11.20.0, Expo 58.0.26 and React Native 0.88.1.
 Dependency versions are recorded in the npm v3 lockfile.
 
-- `npm install --prefer-offline --no-audit --no-fund` installs the dependencies.
+- `npm ci --offline --no-audit --no-fund` installs from the lockfile with a warm npm cache.
 - `npm run lint` runs ESLint.
 - `npm run typecheck` runs the strict TypeScript check.
 - `npm test` runs the Jest smoke test.
+- `npx expo prebuild --platform android --no-install` generates the Android project. Verified with EXPO_OFFLINE=1 in PowerShell.
 
-The app config requests minimum SDK 24 and Hermes. The merged Android
+Prebuild generated android.minSdkVersion=24 and hermesEnabled=true with
+Gradle 9.4.1 and JDK 25.0.4.1 available locally. The merged Android
 manifest and application launch on API 24 are pending verification.
 
 ## Rules
