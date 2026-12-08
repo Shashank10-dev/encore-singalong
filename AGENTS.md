@@ -28,9 +28,17 @@ Dependency versions are recorded in the npm v3 lockfile.
 - `npm test` runs the Jest smoke test.
 - `npx expo prebuild --platform android --no-install` generates the Android project. Verified with EXPO_OFFLINE=1 in PowerShell.
 
-Prebuild generated android.minSdkVersion=24 and hermesEnabled=true with
-Gradle 9.4.1 and JDK 25.0.4.1 available locally. The merged Android
-manifest and application launch on API 24 are pending verification.
+The x86_64 debug APK declares minimum SDK 24 and includes Hermes. It
+installed on Android 7.0 (API 24) and rendered the landing heading from Metro.
+
+Native tools used were Gradle 9.4.1, JDK 25.0.4.1, Android Build Tools 37.0.0,
+NDK 27.1.12297006 and CMake 3.22.1. On this Windows host, use a short
+project path and an Android SDK path without spaces. In the generated
+android/app/build.gradle, add `externalNativeBuild { cmake { arguments
+'-DCMAKE_OBJECT_PATH_MAX=240' } }` inside `defaultConfig` for this Ninja configuration.
+
+- From the generated android directory, `.gradlew.bat :app:assembleDebug -PreactNativeArchitectures=x86_64 --console=plain` builds the emulator APK.
+- `adb -e install -r app/build/outputs/apk/debug/app-debug.apk` installs it from that directory.
 
 ## Rules
 
