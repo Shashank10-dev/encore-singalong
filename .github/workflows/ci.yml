@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Lint, typecheck, and test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: package.json
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+
+  android-apk:
+    name: Android debug APK
+    needs: checks
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: package.json
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+          cache-dependency-path: package-lock.json
+      - run: npm ci
+      - run: npx expo prebuild --platform android --clean
+      - name: Assemble the arm64-v8a APK
+        working-directory: android
+        run: ./gradlew :app:assembleDebug -PreactNativeArchitectures=arm64-v8a --console=plain
+      - name: Label the APK with its commit SHA
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/encore-debug-$GITHUB_SHA.apk"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: encore-debug-apk
+          path: ${{ runner.temp }}/encore-debug-${{ github.sha }}.apk
+          if-no-files-found: error
