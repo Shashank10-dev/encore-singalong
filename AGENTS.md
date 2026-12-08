@@ -1,7 +1,7 @@
 # Encore Sing-Along
 
 Android-first concert companion for offline concert packs, synced lyrics,
-on-demand recognition and anonymous nearby chat. The repository is at planning stage.
+on-demand recognition and anonymous nearby chat. The Android development scaffold is in place.
 
 ## Planned stack
 
@@ -19,7 +19,16 @@ Use Jest and React Native Testing Library. See docs/02-plan.md and docs/adr/.
 
 ## Commands
 
-Fill in verified install, development build, lint, typecheck and test commands at scaffold.
+Verified with Node 26.13.0, npm 11.20.0, Expo 58.0.26 and React Native 0.88.1.
+Dependency versions are recorded in the npm v3 lockfile.
+
+- `npm install --prefer-offline --no-audit --no-fund` installs the dependencies.
+- `npm run lint` runs ESLint.
+- `npm run typecheck` runs the strict TypeScript check.
+- `npm test` runs the Jest smoke test.
+
+The app config requests minimum SDK 24 and Hermes. The merged Android
+manifest and application launch on API 24 are pending verification.
 
 ## Rules
 
